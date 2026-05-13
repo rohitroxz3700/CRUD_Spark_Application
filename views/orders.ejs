@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="header">Order Management System</div>
+
+<div class="side-panel">
+    <div class="logo-container">
+
+        <img src="http://www.vcentry.com/images/vc_logo.jpg" alt="Company Logo" width="150">
+    </div>
+    <a href="/">Add Order</a>
+    <a href="/orders">View Orders</a>
+</div>
+
+<div class="container">
+    <div class="form-box">
+        <h2>Order List</h2>
+        <table border="1" style="width:100%;">
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Product</th>
+                <th>Date</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            <% orders.forEach(order => { %>
+                <tr>
+                    <td><%= order.id %></td>
+                    <td><%= order.username %></td>
+                    <td><%= order.product_name %></td>
+ <!-- Proper Date Formatting -->
+ <td>
+    <% 
+        let orderDate = new Date(order.order_date);
+        let formattedDate = orderDate.getFullYear() + '-' + 
+                           ('0' + (orderDate.getMonth() + 1)).slice(-2) + '-' + 
+                           ('0' + orderDate.getDate()).slice(-2) + ' ' + 
+                           ('0' + orderDate.getHours()).slice(-2) + ':' + 
+                           ('0' + orderDate.getMinutes()).slice(-2) + ':' + 
+                           ('0' + orderDate.getSeconds()).slice(-2);
+    %>
+    <%= formattedDate %>
+</td>                    <td><%= order.price %></td>
+                    <td><%= order.status %></td>
+                    <td>
+                        <a href="/edit/<%= order.id %>" style="color:blue;">Edit</a> |
+                        <a href="/delete/<%= order.id %>" style="color:red;" onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                </tr>
+            <% }); %>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

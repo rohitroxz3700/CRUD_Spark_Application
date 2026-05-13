@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Order</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="header">Order Management System</div>
+
+<div class="side-panel">
+    <div class="logo-container">
+
+    <img src="http://www.vcentry.com/images/vc_logo.jpg" alt="Company Logo" width="150">
+</div>
+    <a href="/">Add Order</a>
+    <a href="/orders">View Orders</a>
+</div>
+
+<div class="container">
+    <div class="form-box">
+        <h2>Add Order</h2>
+        <form action="/add" method="POST">
+            
+            <div class="form-row">
+                <label>Username:</label>
+                <input type="text" name="username" required>
+            </div>
+    
+            <div class="form-row">
+                <label>Product:</label>
+                <input type="text" name="product_name" required>
+            </div>
+    
+            <div class="form-row">
+                <label>Order Date:</label>
+                <input type="date" name="order_date" required>
+            </div>
+    
+            <div class="form-row">
+                <label>Price:</label>
+                <input type="number" name="price" required>
+            </div>
+    
+            <div class="form-row">
+                <label>Status:</label>
+                <select name="status">
+                    <option value="Ordered">Ordered</option>
+                    <option value="Dispatched">Dispatched</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+            </div>
+    
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

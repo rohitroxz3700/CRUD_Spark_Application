@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Order</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="header">Order Management System</div>
+
+<div class="side-panel">
+    <div class="logo-container">
+
+        <img src="http://www.vcentry.com/images/vc_logo.jpg" alt="Company Logo" width="150">
+    </div>
+    <a href="/">Add Order</a>
+    <a href="/orders">View Orders</a>
+</div>
+
+<div class="container">
+    <div class="form-box">
+        <h2>Edit Order</h2>
+        <form action="/update/<%= order.id %>" method="POST">
+            <label>Username:</label>
+            <input type="text" name="username" value="<%= order.username %>" required>
+
+            <label>Product Name:</label>
+            <input type="text" name="product_name" value="<%= order.product_name %>" required>
+
+            <label>Order Date:</label>
+            <input type="date" name="order_date" value="<%= order.order_date %>" required>
+
+            <label>Price:</label>
+            <input type="number" name="price" value="<%= order.price %>" required>
+
+            <label>Status:</label>
+            <select name="status">
+                <option value="Ordered" <%= order.status === 'Ordered' ? 'selected' : '' %>>Ordered</option>
+                <option value="Dispatched" <%= order.status === 'Dispatched' ? 'selected' : '' %>>Dispatched</option>
+                <option value="Delivered" <%= order.status === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+            </select>
+
+            <button type="submit">Update</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
